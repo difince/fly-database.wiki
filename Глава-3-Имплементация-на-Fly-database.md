@@ -26,3 +26,29 @@ Statement обектите използват обектите от com.db.stuct
 Нека започнем с заявка за създаване на нова таблиза в празна база данни. 
 create table country (id INT AUTOINCREMENT, name VARCHAR(100)); 
 С тази заявка ще създадем таблица с име country (държава) и с две колони - id и name. 
+
+CREATE TABLE `artmanager`.`painting` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(45) NOT NULL,
+  `type` INT NOT NULL,
+  `height` INT NOT NULL,
+  `width` INT NOT NULL,
+  PRIMARY KEY (`id`));
+
+
+CREATE TABLE `artmanager`.`shop` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(45) NOT NULL,
+  `city` VARCHAR(45) NOT NULL,
+  `contact_name` VARCHAR(45) NOT NULL,
+  `telephone` VARCHAR(45) NOT NULL,
+  `details` VARCHAR(45) NOT NULL,
+  PRIMARY KEY (`id`));
+
+CREATE TABLE `artmanager`.`event` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `type` INT NOT NULL,
+  `shop_id` INT NOT NULL,
+  `painting_id` INT NOT NULL,
+  PRIMARY KEY (`id`));
+
