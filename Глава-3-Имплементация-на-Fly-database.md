@@ -52,4 +52,28 @@ CREATE TABLE `artmanager`.`event` (
   `painting_id` INT NOT NULL,
   PRIMARY KEY (`id`));
 
-С помоща на тези заявки, създаваме 3 таблици, ответно таблица за магазини "shop", таблица картини "painting" и за събития "event". Прието е имената на таблиците за се изписват в единствено число.
+С помоща на тези заявки, създаваме 3 таблици, съответно таблица магазини "shop", таблица картини "painting" и събития "event". Имената на таблиците преднамерено са записани в единствено число.
+За да бъде изпълнена една заявка първо трябва да бъде създадена инстанция на DBManager класа.
+DBManager има следните полета:   
+ 
+private ArrayList<SQLParser> parsers;
+public Database database = new Database();
+private DBReader reader = new DBReader();
+private DBWriter writer = new DBWriter();
+
+ В конструктора на DBManager се зареждат всички *Parser класове:
+	@SuppressWarnings("unchecked")
+	public DBManager() {
+		parsers.add(new CreateTableParser());
+		parsers.add(new InsertParser());
+		parsers.add(new SelectParser());
+		parsers.add(new DropTableParser());
+		parsers.add(new UpdateTableParser());
+		parsers.add(new DeleteParser());
+		parsers.add(new ShowTableParser());
+	}
+
+Методът, който трябва да бъде извикан непосредствено след създаването на инстанция от този клас е connect.
+public Database connect(String path);
+Той има за задача да отвори / създаде фаил за писане и четене и да върне SeekableByteChannel. Този канал поддържа актуалната (current) позиция във файла и позволява тя да бъде променяна. DBWriter and DBReader имат референция към него. Първото нещо, което се записва във файла винаги е так. нар. magic number (или 7192 число), версията (по настоящен 1) и отместването на първата таблица 0, при празна база данни.
+
