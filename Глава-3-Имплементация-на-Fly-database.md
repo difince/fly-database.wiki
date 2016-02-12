@@ -89,12 +89,19 @@ CREATE TABLE `artmanager`.`painting` (
   `width` INT NOT NULL,
   PRIMARY KEY (`id`));
 * Заявката се валидира и процесва от *Parser обект, в случая CreateTableParser. В резултата ще получим CreateTableStatement обект, който разполага с цялата информация за таблицата , която ще бъде създадена (име на таблицата, имена и тип на колоните).
+
 В execute() метода на CreateTableParser се създава обект Table,който има следните полета:
+
 	public String name;
+
 	public Long nameOffset;
+
 	public Long firstFieldOffset;
+
 	public long firstRecordOffset;
+
 	public Long nextOffset = new Long(0);
+
 	public LinkedList<Field> fields = new LinkedList<>();
 
 Първото нещо, което се записва е името на таблицата, което става с помоща на метода DbWriter.WriteTable() по следният начин:
