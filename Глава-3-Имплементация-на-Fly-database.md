@@ -84,6 +84,24 @@ public Database connect(String path);
 **при четене винаги трябва да знаем точно колко да четем** 
 Ето защо,например при запис на String първото нещо, което се записва, е дължината на текста, а след това самият текст. Така при четене, първо ще прочетем колко  е дълъг текста,а след това ще го прочетем.
 
+Сега по отделно ще разгледаме по-основните методите на DBWriter и DBReader класовете: 
+**DBWriter: **
+> 	public Long writeLong(Long value) {
+		Long valOffset = new Long(0);
+		try {
+			valOffset = channel.position();
+			ByteBuffer buf = ByteBuffer.allocate(8).putLong(value);
+			buf.position(0);
+			channel.write(buf);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return valOffset;
+	}> 
+
+
+
 Ето го и примерът:
 
 *  Нека да приемем, че разпокагаме с прана база данни, тоест, отместването на първата таблица е 0. 
@@ -125,7 +143,7 @@ CREATE TABLE `artmanager`.`painting` (
 
 След това за записват "firstFieldOffset", "firstRecordOffset" и "nextOffset", които изначално са нула.
 Следващата крачка е да се провери дали това е първата таблица в базата. Ако е първата таблица, се update  полето на database обекта database.firstTableOffset да сочи table.offset.
-След това се итерира полетата на таблицата, fields,  и се извиква метода writer.writeField(newField), който изглежда така : 
+След това се итерира по полетата на таблицата, fields,  и се извиква метода writer.writeField(newField) за всяко едно от тях.
 
 	public void writeField(com.db.stucture.Field field) {
 
@@ -150,9 +168,12 @@ CREATE TABLE `artmanager`.`painting` (
 		}
 
 	}
+Ето и стъпките, които се изпълняват за да се запише едно поле от таблица в базата данни.
 
 
+1.Задаваме позия в края на канала, тоест курсорът сочи краят на файла. 
 
+2.Запазваме позицията в променлива (field.nameOffset). 
 Ето какво се има предвит под дефиниция на таблица : 
 Както вече Под дефиниции се има предвид, имената и местоположението на таблиците (tableOffset или точно на кой байт от файлът започва дефиницита на таблицата ). Дефинициите на колоните ключват име, тип, и 
 
