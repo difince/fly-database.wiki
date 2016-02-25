@@ -111,7 +111,7 @@ CREATE TABLE `artmanager`.`painting` (
 
 	public LinkedList<Field> fields = new LinkedList<>();
 
-Първото нещо, което се записва е името на таблицата, което става с помоща на метода DbWriter.WriteTable() по следният начин:
+Първото нещо, което се записва е **името на таблицата**, което става с помоща на метода DbWriter.WriteTable() по следният начин:
 
 1.Задаваме позия в края на канала, тоест курсорът сочи краят на файла. 
 
@@ -121,7 +121,35 @@ CREATE TABLE `artmanager`.`painting` (
 
 4.Записваме в базата дължината на този масив, а след това и самият масив.
 
-5.Като резултат се връща променливата запазена в точка 2, тоeст, връщаме позицията, в която е записана дължината на таблицата. По този начин, при четене ше се знае точно колко байта трябва да бъдат изчетени за да се получи името на таблицата.
+5.Като резултат се връща променливата запазена в точка 2, тоeст, връщаме позицията, в която е записана дължината на таблицата. По този начин, при четене ще се знае точно колко байта трябва да бъдат изчетени, за да се получи името на таблицата.
+
+След това за записват "firstFieldOffset", "firstRecordOffset" и "nextOffset", които изначално са нула.
+Следващата крачка е да се провери дали това е първата таблица в базата. Ако е първата таблица, се update  полето на database обекта database.firstTableOffset да сочи table.offset.
+След това се итерира полетата на таблицата, fields,  и се извиква метода writer.writeField(newField), който изглежда така : 
+
+	public void writeField(com.db.stucture.Field field) {
+
+		try {
+
+			setChannelEndPossition();
+
+			field.nameOffset = writeString(field.name);
+
+			field.offset = channel.position();
+
+			writeLong(field.nameOffset);
+
+			writeLong(new Long(field.type));
+
+			writeLong(new Long(field.nextFieldOffset));
+
+		} catch (IOException e) {
+
+			e.printStackTrace();
+
+		}
+
+	}
 
 
 
