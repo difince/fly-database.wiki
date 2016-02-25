@@ -86,19 +86,30 @@ public Database connect(String path);
 
 Сега по отделно ще разгледаме по-основните методите на DBWriter и DBReader класовете: 
 **DBWriter: **
-> 	public Long writeLong(Long value) {
+
+ 	public Long writeLong(Long value) {
+
 		Long valOffset = new Long(0);
+
 		try {
+
 			valOffset = channel.position();
+
 			ByteBuffer buf = ByteBuffer.allocate(8).putLong(value);
+
 			buf.position(0);
+
 			channel.write(buf);
+
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+
 			e.printStackTrace();
+
 		}
+
 		return valOffset;
-	}> 
+
+	}
 
 
 
