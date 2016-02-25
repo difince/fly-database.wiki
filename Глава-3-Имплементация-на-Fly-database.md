@@ -86,6 +86,7 @@ public Database connect(String path);
 
 Сега по отделно ще разгледаме по-основните методите на DBWriter и DBReader класовете: 
 **DBWriter: **
+**DBWriter.writeLong**
 
  	public Long writeLong(Long value) {
 
@@ -110,7 +111,39 @@ public Database connect(String path);
 		return valOffset;
 
 	}
+1.Задаваме позия в края на канала, тоест курсорът сочи краят на файла.
 
+2. Създаваме ByteBuffer с дължина 8 байта и слагаме числото.
+
+3. Записваме буфера.
+
+**DBWriter.writeString**
+
+	public Long writeString(String value) {
+
+		Long stringOffset = new Long(0);
+
+		try {
+
+			stringOffset = channel.position();
+
+			byte[] bytes = value.getBytes();
+
+			writeLong(new Long(bytes.length));
+
+			ByteBuffer buf = ByteBuffer.wrap(bytes);
+
+			channel.write(buf);
+
+		} catch (IOException e) {
+
+			e.printStackTrace();
+
+		}
+
+		return stringOffset;
+
+	}
 
 
 Ето го и примерът:
