@@ -296,7 +296,7 @@ insert into painting values ('distant proximity',
 
 	}
 
- DBWrite.writeRecord(Record record) методът, по аналогичен на DBWriter.writeDatabase(), DBWriter.writeTable() записва нов ред в базата. След добавянето на нов запис е важно да да гарантираме правило номер 2. това се постига с следният методи:
+DBWrite.writeRecord(Record record) методът, по аналогичен на DBWriter.writeDatabase(), DBWriter.writeTable() начин записва нов ред в базата. След добавянето на нов запис е важно да да гарантираме правило номер 2. това се постига с следният методи:
 
 ...
 
@@ -349,6 +349,8 @@ insert into painting values ('distant proximity',
 		return readLong();
 
 	}
+
+
 Ето какво се има предвит под дефиниция на таблица : 
 Както вече Под дефиниции се има предвид, имената и местоположението на таблиците (tableOffset или точно на кой байт от файлът започва дефиницита на таблицата ). Дефинициите на колоните ключват име, тип, и 
 
