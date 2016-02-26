@@ -247,16 +247,59 @@ CREATE TABLE `artmanager`.`painting` (
 
 
 До тук, успяхме успешно да запишем първата таблица в базата.
-Следвашата задача е да запишем няколко реда в таблицата. Клиентът подава заявката :+1: 
+Следвашата задача е да запишем няколко реда в таблицата. Например, клиентът подава заявката : 
 insert into painting values ('distant proximity', 
   `name` VARCHAR(45) NOT NULL,
   `type` INT NOT NULL,
   `height` INT NOT NULL,
   `width` INT NOT NULL,
   PRIMARY KEY (`id`));
+Заявката се валидира от класът InsertParser и се поема от InsertStatement. В неговият execute метод се създава обект Record, който се подава на DBWrite.writeRecord(Record record) метода.
+
+	public void writeRecord(Record record) {
+
+		try {
+
+			setChannelEndPossition();
+
+			record.offset = channel.position();
+
+			if(record.nextRecordOffset != 0){
+
+				writeLong(record.nextRecordOffset);
+
+			} else {
+
+				writeLong(new Long(0));
+
+			}
+
+			for (Value value : record.values) {
+
+				if (value.field.type == ValueType.DOUBLE.val) { // 1 == INT
+
+					writeLong((Long) value.value);
+
+				}else if (value.field.type ==2){
+
+					writeString((String)value.value);
+
+				}
+
+			}
+
+		} catch (IOException e) {
+
+			e.printStackTrace();
+
+		}
+
+	}
+
 
 Ето какво се има предвит под дефиниция на таблица : 
 Както вече Под дефиниции се има предвид, имената и местоположението на таблиците (tableOffset или точно на кой байт от файлът започва дефиницита на таблицата ). Дефинициите на колоните ключват име, тип, и 
+
 
 
 
