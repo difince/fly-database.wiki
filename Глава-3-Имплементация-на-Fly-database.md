@@ -33,9 +33,10 @@ SQLStatement класът се наследява от
 8. com.db.parser.WhereParser
 
 Този пакет съдържа подпакети
-update 
 
-where -
+- update 
+
+- where 
 
       - expressions
 
