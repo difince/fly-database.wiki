@@ -19,6 +19,7 @@ process метода приема вече валидираната заявка
 
 **com.db.statement** пакета съдържа всички ***Statement класове. Всички Statement класове наследяват абстрактния клас SQLStatement, който съдържа референции към обектите отговорни за писане и четене в базата (DBReader,DBWriter), както и рефернция към обект DataBase. Този абстрактен клас има един абстрактен метод 
 * public abstract Object execute(); 
+
 В execute метода всеки SQLStatement обект извършва специфична за него операция на четене/писане в базата данни.
 SQLStatement класът се наследява от 
 1. com.db.parser.CreateTableParser
