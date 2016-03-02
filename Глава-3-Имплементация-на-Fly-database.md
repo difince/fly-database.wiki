@@ -17,9 +17,18 @@
 Accept метода валидира дали подадената от клиента заявка е валидна и съответно връща true, ако заявката е валидна и false, в оbратния случай. 
 process метода приема вече валидираната заявка и я превръща в разбираем за програмата Statement обект.
 
-**com.db.statement** пакета съдържа всички ***Statement класове. Всички Statement класовете наследяват абстрактния клас SQLStatement, който съдържа референции към обектите отговорни за писане и четене в базата (DBReader,DBWriter), както и рефернция към обект DataBase. Този абстрактен клас има един абстрактен метод 
+**com.db.statement** пакета съдържа всички ***Statement класове. Всички Statement класове наследяват абстрактния клас SQLStatement, който съдържа референции към обектите отговорни за писане и четене в базата (DBReader,DBWriter), както и рефернция към обект DataBase. Този абстрактен клас има един абстрактен метод 
 * public abstract Object execute(); 
 В execute метода всеки SQLStatement обект извършва специфична за него операция на четене/писане в базата данни.
+SQLStatement класът се наследява от 
+1. com.db.parser.CreateTableParser
+2. com.db.parser.DeleteParser
+3. com.db.parser.DropTableParser
+4. com.db.parser.InsertParser
+5. com.db.parser.SelectParser 
+6. com.db.parser.ShowTableParser
+7. com.db.parser.ShowTableParser
+8. com.db.parser.WhereParser
 
 **com.db.utils **пакета, съдържа помощни класове. 
 Например, ServerSideError класа, дефенира частен вид грешка, която се изписва на определено за това поле. Видял грешката, клиентът може да предприеме подходящи действия, за да преодолее проглема.  Messages е енумерация, която дефинира всички текстове и съобщения за грешки.
