@@ -22,6 +22,7 @@ process метода приема вече валидираната заявка
 
 В execute метода всеки SQLStatement обект извършва специфична за него операция на четене/писане в базата данни.
 SQLStatement класът се наследява от 
+
 1. com.db.parser.CreateTableParser
 2. com.db.parser.DeleteParser
 3. com.db.parser.DropTableParser
@@ -33,10 +34,15 @@ SQLStatement класът се наследява от
 
 Този пакет съдържа подпакети
 update 
+
 where -
+
       - expressions
+
               - booleans
+
               - comparison
+
 
 
 **com.db.utils **пакета, съдържа помощни класове. 
