@@ -139,7 +139,14 @@ executeQuery метода приема като параметър клиент�
 
 **Сега по отделно ще разгледаме по-основните методите на DBWriter и DBReader класовете: **
 
-### 3.3.3 *Parser обектите и техните Where clause части.
+### 3.3.2 *Parser обектите и техните Where clause части.
+За валидацията на всеки тип заявка, отговаря съоветен *Parser обект. Всички *Parser обекти наследяват абстрактният класс SQLParser. Той има 2 абстрактни метода :
+
+public abstract boolean accept(String sqlText);
+
+public abstract SQLStatement process(String sqlText);
+
+SelectParser, DeleteParser, UpdateTableParser обетите притежават референция към WhereParser. 
 
 ### 3.3.3 DBWriter
 DBWriter класът енкапсулира цялата функционалност отговорна за писане в базата данни. Тук се разглеждат в детаили метоги на класа , като първо се 
