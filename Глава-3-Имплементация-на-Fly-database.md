@@ -72,7 +72,17 @@ Statement обектите използват обектите от com.db.stuct
 
 
 ## 3.3 Близък поглед към имплементациятаю
-В тази глава детайло 
+В тази глава детайлно ще се разгледат важни класове, като 
+
+DBManager - клас, входна точка на програмата. Тук се отваря взъзка (connection) към файла, в които се записват данните и се инстанциират свички необходими обекти за правилното функциониране на базата.
+
+Database - При стартиране на базата, всички данни се вдигат в паметта (в database обекта). Така свяко следващо действие по четене се извършва много бързо. 
+
+DBWriter - клас, в който се извършват операциите по писане във файлът. Тук ще се разгледат конкретни методи.
+
+DBReader - клас, в който извършват операциите по четене от базата. 
+
+Специално внимание ще се обърне и на Parser обектите, в частност на тяхната Where clase.
 ### 3.3.1 DBManager
 DBManager класът експортва функционалността на базада данни към света. Това е входната точка към базата.
 За да бъде изпълнена една заявка, първо трябва да бъде създадена инстанция на DBManager класа.
@@ -88,15 +98,25 @@ private DBReader reader = new DBReader();
 private DBWriter writer = new DBWriter();
 
  В конструктора на DBManager се зареждат всички *Parser класове:
+
 	@SuppressWarnings("unchecked")
+
 	public DBManager() {
+
 		parsers.add(new CreateTableParser());
+
 		parsers.add(new InsertParser());
+
 		parsers.add(new SelectParser());
+
 		parsers.add(new DropTableParser());
+
 		parsers.add(new UpdateTableParser());
+
 		parsers.add(new DeleteParser());
+
 		parsers.add(new ShowTableParser());
+
 	}
 
 Методът, който трябва да бъде извикан непосредствено след създаването на инстанция от този клас е connect.
