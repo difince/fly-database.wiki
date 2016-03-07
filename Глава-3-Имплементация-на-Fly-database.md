@@ -146,7 +146,45 @@ public abstract boolean accept(String sqlText);
 
 public abstract SQLStatement process(String sqlText);
 
-SelectParser, DeleteParser, UpdateTableParser обетите притежават референция към WhereParser. 
+SelectParser, DeleteParser, UpdateTableParser обетите притевават референция към WhereParser. В тези три класа, всичко след запазената дума "where" се подава на WhereParser.process(String s); метода. Този текст се процесва и ве превръща в масив от Token обекти. 
+
+Ето как изглежда абстрактният класс Token :+1: 
+
+
+public abstract class Token {
+
+	private final String value;
+
+	Token(String value) {
+
+		this.value = value;
+
+	}
+	
+	public String getValue() {
+
+		return value;
+
+	}
+
+	public abstract void mutateStackForInfixTranslation(Stack<Token> operatorStack,
+
+			StringBuilder output);
+
+	
+	public abstract void mutateStackForCalculation(Stack<WhereItem> stack);
+	
+	@Override
+
+	public String toString() {
+
+		return String.format("value : %s", value);
+
+	}
+
+}
+ 
+
 
 ### 3.3.3 DBWriter
 DBWriter класът енкапсулира цялата функционалност отговорна за писане в базата данни. Тук се разглеждат в детаили метоги на класа , като първо се 
