@@ -186,7 +186,44 @@ public abstract class Token {
 }
 На UML диаграмата 3.3.2.1 са показани наследниците на Token класа.
 NumberToken, OperatorToken, VariableToken, StringToken, ParenthesisToken. 
+В дефиницията на OperatorToken се намира енумерация Operation, която всъщност определя операците който се поддържат. Ето как изглежда тя: 
 
+	enum Operation {
+
+		AND(1, true), 
+
+		OR(1, true),
+
+		GREATER(2, true),
+
+		SMALLER(2, true),
+
+		EQUAL(2, true),
+
+		SMALLER_EQUAL(2, false), 
+
+		GREATER_EQUAL(2, false),
+
+		NO_EQUAL(2, false);
+		
+		private final int precedence;
+
+		private final boolean leftAssociative;
+
+
+		private Operation(int precedence, boolean leftAssociative) {
+
+			this.precedence = precedence;
+
+			this.leftAssociative = leftAssociative;
+
+		}
+
+	}
+
+Енумерацията има две полета int precedence и boolean leftAssociative.
+
+С precedence  се определя, кои операции се изпълняват първи (имат предимсво пред други).
 Това се постига с помоща на класа Tokenizer и неговият метод:
 
 public Token[] tokenize(String infix){
@@ -348,6 +385,7 @@ public Token[] tokenize(String infix){
 
 Всеки новообразуван *Token обект се добавя съм лист от Tokens.
 Накрая преди да се напусне този метод се валидира дали броят на отварящите и затварящите скоби е равен. Ако не е се хрърля грешка.
+
  
 
 ### 3.3.3 DBWriter
