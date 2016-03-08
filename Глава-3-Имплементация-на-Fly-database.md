@@ -223,7 +223,38 @@ NumberToken, OperatorToken, VariableToken, StringToken, ParenthesisToken.
 
 Енумерацията има две полета int precedence и boolean leftAssociative.
 
-С precedence  се определя, кои операции се изпълняват първи (имат предимсво пред други).
+С **precedence**  се определя, кои операции трябва да се изпълнят първи (имат предимсво пред други). Например, операциите по умножение и деление имат предимство пред операции като събиране и изваждане. Така изразът 2 + 3 × 4 има отговор 14 (не 20).
+
+leftAssociative определя, как оператори с едно и също предимство (precedence) се изпълняват, при липса на скоби. Нека да вземем за пример смедното уравнение 7 − 4 + 2. 
+Резултатът може да бъде получен (7 − 4) + 2 = 5 или 7 − (4 + 2) = 1
+
+Бинарна операция * изпълненена върху множество S се нарича асоциативна, ако тя отговаря на асоциативния закон:
+
+    (x ∗ y) ∗ z = x ∗ (y ∗ z) за всички x, y, z (принадлежащи на ) S.
+
+Тук, * се използва в замяна на символ на операция, която може да бъде всеки символ и дори липса на такъв (умножение).
+
+    (xy)z = x(yz) = xyz for all x, y, z in S.
+
+Например, аритметичните операции събиране и умножение на реални числа са асоциативни операции: 
+
+(x + y) + z = x + (y + z) = x + y + z за всички x,y,x принадлежащи на Z
+
+A left-associative operation is a non-associative operation that is conventionally evaluated from left to right, i.e.,
+.......
+
+while a right-associative operation is conventionally evaluated from right to left:
+
+Both left-associative and right-associative operations occur. Left-associative operations include the following:
+
+    Subtraction and division of real numbers:
+
+    Function application:
+
+ https://en.wikipedia.org/wiki/Associative_property
+
+
+
 Това се постига с помоща на класа Tokenizer и неговият метод:
 
 public Token[] tokenize(String infix){
